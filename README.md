@@ -38,7 +38,7 @@ The production files are written to `dist/`.
 - `src/useExperienceMotion.js` coordinates Lenis with the GSAP ticker and ScrollTrigger.
 - `public/images/` contains the optimized product renders and earcup detail image.
 
-The product specifications are static concept data. The finish dial updates both product views using local React state. Drag the dial, use its previous and next buttons, or focus it and use the arrow keys. The page index opens the section navigation. Product visuals are rendered images; the project does not include a 3D model. Motion respects the device's reduced-motion preference.
+The product specifications are static concept data. The finish dial updates both product views using local React state. Drag the dial, use its previous and next buttons, or focus it and use the arrow keys. The two-row desktop header stays visible while scrolling. On small screens, the brand header stays at the top and a fixed navigation bar sits at the bottom. Product visuals are rendered images; the project does not include a 3D model. Motion respects the device's reduced-motion preference.
 
 Lenis smooths wheel and section-link scrolling. GSAP handles the hero entrance, section reveals and subtle image parallax. Touch scrolling stays native. Reduced-motion mode disables these effects.
 

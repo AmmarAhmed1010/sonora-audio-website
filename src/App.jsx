@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useExperienceMotion } from './useExperienceMotion'
-import { ArrowDown, ArrowDownRight, ArrowUp, AudioLines, CircleDot, Orbit, List, X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowUp, AudioLines, CircleDot, Orbit, House, Waves, Palette, SlidersHorizontal, ChevronLeft, ChevronRight } from 'lucide-react'
 import '@fontsource-variable/space-grotesk'
 import '@fontsource-variable/inter'
 
@@ -12,10 +12,11 @@ const finishes = [
 ]
 
 const navigation = [
-  ['Sound', '#sound'],
-  ['Noise cancellation', '#anc'],
-  ['Finishes', '#finishes'],
-  ['Specifications', '#specs'],
+  { label: 'Home', short: 'Home', href: '#top', Icon: House },
+  { label: 'Sound', short: 'Sound', href: '#sound', Icon: AudioLines },
+  { label: 'Noise cancellation', short: 'Noise', href: '#anc', Icon: Waves },
+  { label: 'Finishes', short: 'Finishes', href: '#finishes', Icon: Palette },
+  { label: 'Specifications', short: 'Specs', href: '#specs', Icon: SlidersHorizontal },
 ]
 
 function Mark() {
@@ -31,42 +32,36 @@ function Brand({ onClick }) {
 }
 
 function Header() {
-  const [open, setOpen] = useState(false)
-  const toggleRef = useRef(null)
-  const headerRef = useRef(null)
+  const [active, setActive] = useState('#top')
   useEffect(() => {
-    if (!open) return
-    function handleKeyDown(event) {
-      if (event.key === 'Escape') {
-        setOpen(false)
-        toggleRef.current?.focus()
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setActive(entry.target.id === 'home' ? '#top' : `#${entry.target.id}`)
       }
+    }, { rootMargin: '-20% 0px -60% 0px' })
+    for (const id of ['home', 'sound', 'anc', 'finishes', 'specs']) {
+      const section = document.getElementById(id)
+      if (section) observer.observe(section)
     }
-    function handlePointerDown(event) {
-      if (!headerRef.current?.contains(event.target)) setOpen(false)
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    window.addEventListener('pointerdown', handlePointerDown)
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      window.removeEventListener('pointerdown', handlePointerDown)
-    }
-  }, [open])
+    return () => observer.disconnect()
+  }, [])
   return (
-    <header className="site-header" ref={headerRef}>
-      <div className="header-inner page-width">
-        <Brand onClick={() => setOpen(false)} />
-        <div className="header-model" aria-hidden="true"><span className="header-signal"><i /><i /><i /><i /><i /></span> S1 <b /> Wireless audio</div>
-        <button ref={toggleRef} className="index-toggle" aria-expanded={open} aria-controls="page-index" onClick={() => setOpen(!open)}>
-          {open ? <X size={19} /> : <List size={19} />} <span>{open ? 'Close index' : 'Page index'}</span>
-        </button>
-        <nav id="page-index" className="page-index" aria-label="Page index" hidden={!open}>
-          {navigation.map(([label, href], index) => <a key={href} href={href} onClick={() => setOpen(false)}>
-            <span>{String(index + 1).padStart(2, '0')}</span>{label}<ArrowDownRight size={16} />
-          </a>)}
+    <>
+      <header className="site-header">
+        <div className="header-inner page-width">
+          <Brand />
+          <a className="header-action" href="#finishes">Explore S1 <ArrowDownRight size={16} /></a>
+        </div>
+        <nav className="desktop-navbar" aria-label="Main navigation">
+          {navigation.map(({ label, href }) => <a key={href} href={href} aria-current={active === href ? 'location' : undefined}>{label}</a>)}
         </nav>
-      </div>
-    </header>
+      </header>
+      <nav className="mobile-navbar" aria-label="Quick navigation">
+        {navigation.map(({ short, label, href, Icon }) => <a key={href} href={href} aria-label={label} aria-current={active === href ? 'location' : undefined}>
+          <Icon size={20} strokeWidth={1.7} /><span>{short}</span>
+        </a>)}
+      </nav>
+    </>
   )
 }
 
@@ -96,7 +91,7 @@ function StudioRings() {
 
 function Hero({ finish }) {
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="hero-stage page-width">
         <div className="hero-copy">
           <div className="model-label"><span className="signal-dot" /> S1 Wireless Headphones</div>
