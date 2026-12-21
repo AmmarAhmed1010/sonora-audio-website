@@ -5,3 +5,7 @@ dist
 *.log
 
 output/
+.env*
+!.env.example
+
+.env.local

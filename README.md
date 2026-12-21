@@ -1,6 +1,6 @@
 # SONORA S1
 
-A responsive, frontend-only wireless headphone landing page built with React, Vite, Tailwind CSS, Framer Motion, Lenis and GSAP.
+A responsive wireless headphone landing page built with React, Vite, Tailwind CSS, Framer Motion, Lenis and GSAP. A small server middleware verifies sign-ins.
 
 ## Run locally
 
@@ -11,15 +11,19 @@ npm install
 npm run dev
 ```
 
+Set `SONORA_USERNAME` and `SONORA_PASSWORD` in `.env.local` before starting the server. This workspace already has the requested credentials configured. For a new setup, copy `.env.example` to `.env.local` and fill in the values. The file is excluded from version control. Restart Vite after changing it.
+
 Open the local URL printed by Vite.
 
 To use the current development address:
 
 ```sh
-npm run dev -- --host localhost --port 5188 --strictPort
+npm run dev -- --host 0.0.0.0 --port 5188 --strictPort
 ```
 
-Open http://localhost:5188/.
+Open http://localhost:5188/ or the network address printed by Vite.
+
+Sign-in uses an HTTP-only, SameSite session cookie with an eight-hour expiry. Sessions are cleared when the server restarts. Login attempts are rate-limited. Use HTTPS and set `SONORA_SECURE_COOKIE=true` for any deployment beyond a trusted local network. The supplied short password is weak and should be changed before public use.
 
 ## Production build
 

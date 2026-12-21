@@ -1,9 +1,11 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { authPlugin } from './server/auth-plugin.mjs'
 
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
+export default defineConfig(({ mode }) => {
+  return {
+  plugins: [authPlugin(), react(), tailwindcss()],
   build: {
     rolldownOptions: {
       output: {
@@ -16,4 +18,5 @@ export default defineConfig({
       },
     },
   },
+  }
 })
