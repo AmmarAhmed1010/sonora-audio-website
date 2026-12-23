@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useExperienceMotion } from './useExperienceMotion'
-import { ArrowDown, ArrowDownRight, ArrowUp, AudioLines, CircleDot, Orbit, House, Waves, Palette, SlidersHorizontal, ChevronLeft, ChevronRight, LogOut } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowUp, AudioLines, CircleDot, Orbit, House, Waves, Palette, SlidersHorizontal, ChevronLeft, ChevronRight } from 'lucide-react'
 import '@fontsource-variable/space-grotesk'
 import '@fontsource-variable/inter'
 
@@ -31,10 +31,8 @@ function Brand({ onClick }) {
   return <a className="brand" href="#top" aria-label="SONORA home" onClick={onClick}><Mark /><span>SONORA</span></a>
 }
 
-function Header({ onSignOut }) {
+function Header() {
   const [active, setActive] = useState('#top')
-  const [signingOut, setSigningOut] = useState(false)
-  const [signOutError, setSignOutError] = useState('')
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -54,16 +52,7 @@ function Header({ onSignOut }) {
           <Brand />
           <div className="header-actions">
             <a className="header-action" href="#finishes">Explore S1 <ArrowDownRight size={16} /></a>
-            <button className="signout-button" disabled={signingOut} onClick={async () => {
-              setSigningOut(true)
-              setSignOutError('')
-              try { await onSignOut() } catch {
-                setSignOutError('Could not sign out. Please try again.')
-                setSigningOut(false)
-              }
-            }}><LogOut size={16} /> <span>{signingOut ? 'Signing out…' : 'Sign out'}</span></button>
           </div>
-          {signOutError && <p className="signout-error" role="alert">{signOutError}</p>}
         </div>
         <nav className="desktop-navbar" aria-label="Main navigation">
           {navigation.map(({ label, href }) => <a key={href} href={href} aria-current={active === href ? 'location' : undefined}>{label}</a>)}
@@ -318,13 +307,13 @@ function Footer() {
   )
 }
 
-export default function App({ onSignOut }) {
+export default function App() {
   const [finish, setFinish] = useState(finishes[0])
   const root = useRef(null)
   useExperienceMotion(root)
   return (
     <div id="top" ref={root} tabIndex={-1}>
-      <Header onSignOut={onSignOut} />
+      <Header />
       <main>
         <Hero finish={finish} />
         <SoundSection />

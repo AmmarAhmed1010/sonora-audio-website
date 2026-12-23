@@ -98,6 +98,7 @@ section { scroll-margin-top: 124px; }
 }
 .header-action:hover { border-color: var(--accent); background: #202b3c; }
 .header-actions { @apply flex items-center; gap: 10px; }
+.signed-in-email { max-width: min(22vw, 240px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; }
 .signout-button {
   @apply inline-flex items-center;
   gap: 7px;
@@ -408,6 +409,7 @@ h2 { font-size: clamp(42px, 5.2vw, 86px); font-weight: 550; line-height: 1.02; l
   .brand span { font-size: 24px; }
   .brand-mark { width: 30px; }
   .header-action { display: none; }
+  .signed-in-email { max-width: 26vw; }
   section { scroll-margin-top: 72px; }
   .desktop-navbar { display: none; }
   .mobile-navbar {
